@@ -33,12 +33,25 @@ def search_book():
             return
     print("Book not found!")
 
+def borrow_book():
+    book_id = input("Enter Book ID to borrow: ")
+    for book in books:
+        if book.book_id == book_id:
+            if book.is_available:
+                book.is_available = False
+                print("Book borrowed successfully!")
+            else:
+                print("Book is already borrowed!")
+            return
+    print("Book not found!")
+
 def menu():
     while True:
         print("\n===== ONLINE LIBRARY SYSTEM =====")
         print("1. Add book")
         print("2. Show books")
         print("3. Search book")
+        print("4. Borrow book")
         print("0. Exit")
 
         choice = input("Choose option: ")
@@ -49,6 +62,8 @@ def menu():
             show_books()
         elif choice == "3":
             search_book()
+        elif choice == "4":
+            borrow_book()
         elif choice == "0":
             print("Program finished.")
             break
