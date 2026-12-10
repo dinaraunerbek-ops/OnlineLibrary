@@ -1,0 +1,59 @@
+from book import Book
+
+books = []
+
+def add_book():
+    book_id = input("Book ID: ")
+    title = input("Title: ")
+    author = input("Author: ")
+    year = int(input("Year: "))
+
+    if any(b.book_id == book_id for b in books):
+        print("This ID already exists!")
+        return
+    if not 1000 <= year <= 2026:
+        print("Invalid year!")
+        return
+
+    books.append(Book(book_id, title, author, year))
+    print("Book added successfully!")
+
+def show_books():
+    if not books:
+        print("Library is empty!")
+        return
+    for book in books:
+        print(book.display())
+
+def search_book():
+    book_id = input("Enter Book ID: ")
+    for book in books:
+        if book.book_id == book_id:
+            print(book.display())
+            return
+    print("Book not found!")
+
+def menu():
+    while True:
+        print("\n===== ONLINE LIBRARY SYSTEM =====")
+        print("1. Add book")
+        print("2. Show books")
+        print("3. Search book")
+        print("0. Exit")
+
+        choice = input("Choose option: ")
+
+        if choice == "1":
+            add_book()
+        elif choice == "2":
+            show_books()
+        elif choice == "3":
+            search_book()
+        elif choice == "0":
+            print("Program finished.")
+            break
+        else:
+            print("Invalid choice!")
+
+if __name__ == "__main__":
+    menu()
