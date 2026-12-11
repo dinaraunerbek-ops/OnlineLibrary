@@ -26,12 +26,14 @@ def show_books():
         print(book.display())
 
 def search_book():
-    book_id = input("Enter Book ID: ")
+    query = input("Enter Book ID or Title: ").lower()
+    found = False
     for book in books:
-        if book.book_id == book_id:
+        if book.book_id.lower() == query or query in book.title.lower():
             print(book.display())
-            return
-    print("Book not found!")
+            found = True
+    if not found:
+        print("Book not found!")
 
 def borrow_book():
     book_id = input("Enter Book ID to borrow: ")
