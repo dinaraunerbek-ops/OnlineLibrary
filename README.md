@@ -1,3 +1,3 @@
-Online Library System - Version 1
+Online Library System - Main Version
 
 Simple console application for managing books.
