@@ -25,6 +25,9 @@ def show_books():
     for book in books:
         print(book.display())
 
+def count_books():
+    print(f"Total books: {len(books)}")
+
 def search_book():
     query = input("Enter Book ID or Title: ").lower()
     found = False
@@ -54,6 +57,7 @@ def menu():
         print("2. Show books")
         print("3. Search book")
         print("4. Borrow book")
+        print("5. Count books")
         print("0. Exit")
 
         choice = input("Choose option: ")
@@ -66,6 +70,8 @@ def menu():
             search_book()
         elif choice == "4":
             borrow_book()
+        elif choice == "5":
+            count_books()
         elif choice == "0":
             print("Program finished.")
             break
